@@ -1,4 +1,4 @@
-import type { Document } from "../models/document.model.js";
+import type { CreateDocument } from "../models/document.model.js";
 import DocumentRepository from "../repository/document-repository.js";
 
 class DocumentService {
@@ -7,7 +7,7 @@ class DocumentService {
     this.documentRepository = new DocumentRepository();
   }
 
-  async createDocument(data: Document) {
+  async createDocument(data: CreateDocument) {
     try {
       const response = await this.documentRepository.create(data);
       return response;
